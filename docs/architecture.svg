@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1200 960" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c77700"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f9e57"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d6336c"/>
+    </marker>
+    <style>
+      .t  { font-size: 15px; font-weight: 700; fill: #111; }
+      .s  { font-size: 12px; fill: #333; }
+      .l  { font-size: 11px; fill: #444; font-style: italic; }
+      .badge { font-size: 10px; font-weight: 700; fill: #fff; }
+    </style>
+  </defs>
+  <rect width="1200" height="960" fill="#ffffff"/>
+
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#111">DSX: Data Structure Explainer, system architecture</text>
+
+  <!-- UI -->
+  <rect x="380" y="56" width="440" height="68" rx="10" fill="#f1f3f5" stroke="#555" stroke-width="1.5"/>
+  <text x="600" y="82" text-anchor="middle" class="t">Gradio UI (app.py), http://127.0.0.1:7860</text>
+  <text x="600" y="102" text-anchor="middle" class="s">topic + level in; video, verifier report, quiz, plan JSON out</text>
+  <text x="600" y="117" text-anchor="middle" class="s">analytics disabled (GRADIO_ANALYTICS_ENABLED=False)</text>
+  <rect x="758" y="62" width="54" height="18" rx="9" fill="#16a34a"/><text x="785" y="75" text-anchor="middle" class="badge">LOCAL</text>
+
+  <!-- Planner -->
+  <rect x="60" y="170" width="480" height="80" rx="10" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.5"/>
+  <text x="300" y="196" text-anchor="middle" class="t">Lesson planner (planner.py)</text>
+  <text x="300" y="216" text-anchor="middle" class="s">keyword rules + unsupported-topic list; regex for learner data</text>
+  <text x="300" y="234" text-anchor="middle" class="s">LLM drafts ops + claimed states; fallback: simulator-built template plan</text>
+  <rect x="478" y="176" width="54" height="18" rx="9" fill="#16a34a"/><text x="505" y="189" text-anchor="middle" class="badge">LOCAL</text>
+
+  <!-- Verifier -->
+  <rect x="60" y="290" width="480" height="80" rx="10" fill="#e7f6ec" stroke="#2f9e57" stroke-width="1.5"/>
+  <text x="300" y="316" text-anchor="middle" class="t">Step verifier (verifier.py)</text>
+  <text x="300" y="336" text-anchor="middle" class="s">replays every op; compares claimed state/result with the truth</text>
+  <text x="300" y="354" text-anchor="middle" class="s">repair: write truth in, drop illegal ops, blank wrong narration</text>
+  <rect x="478" y="296" width="54" height="18" rx="9" fill="#16a34a"/><text x="505" y="309" text-anchor="middle" class="badge">LOCAL</text>
+
+  <!-- Narration -->
+  <rect x="60" y="410" width="480" height="80" rx="10" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.5"/>
+  <text x="300" y="436" text-anchor="middle" class="t">Narration (narration.py)</text>
+  <text x="300" y="456" text-anchor="middle" class="s">deterministic templates per structure x op x level (default)</text>
+  <text x="300" y="474" text-anchor="middle" class="s">optional LLM rephrase, kept only if check_narration passes</text>
+  <rect x="478" y="416" width="54" height="18" rx="9" fill="#16a34a"/><text x="505" y="429" text-anchor="middle" class="badge">LOCAL</text>
+
+  <!-- Quiz -->
+  <rect x="60" y="530" width="480" height="80" rx="10" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.5"/>
+  <text x="300" y="556" text-anchor="middle" class="t">Quiz generator (quiz.py)</text>
+  <text x="300" y="576" text-anchor="middle" class="s">3 questions from the lesson's own data; answers computed by code</text>
+  <text x="300" y="594" text-anchor="middle" class="s">verify_question re-runs the simulators; only verified kept</text>
+  <rect x="478" y="536" width="54" height="18" rx="9" fill="#16a34a"/><text x="505" y="549" text-anchor="middle" class="badge">LOCAL</text>
+
+  <!-- Ollama -->
+  <rect x="620" y="170" width="280" height="80" rx="10" fill="#fff4e5" stroke="#e08a00" stroke-width="1.5"/>
+  <text x="760" y="196" text-anchor="middle" class="t">Ollama: llama3.2:1b</text>
+  <text x="760" y="216" text-anchor="middle" class="s">localhost:11434, small and unreliable:</text>
+  <text x="760" y="234" text-anchor="middle" class="s">writes drafts and words, never facts</text>
+  <rect x="838" y="176" width="54" height="18" rx="9" fill="#16a34a"/><text x="865" y="189" text-anchor="middle" class="badge">LOCAL</text>
+
+  <!-- Simulators -->
+  <rect x="700" y="290" width="200" height="80" rx="10" fill="#e7f6ec" stroke="#2f9e57" stroke-width="2.5"/>
+  <text x="780" y="318" text-anchor="middle" class="t">simulators.py</text>
+  <text x="800" y="338" text-anchor="middle" class="s">real data-structure code</text>
+  <text x="800" y="356" text-anchor="middle" class="s" font-weight="700">= ground truth</text>
+  <rect x="838" y="296" width="54" height="16" rx="8" fill="#16a34a"/><text x="865" y="308" text-anchor="middle" class="badge">LOCAL</text>
+
+  <!-- main flow arrows -->
+  <path d="M430,124 V147 H300 V167" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="310" y="143" class="l">topic, level</text>
+  <line x1="300" y1="250" x2="300" y2="287" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="310" y="273" class="l">draft LessonPlan (schema-valid, claims unchecked)</text>
+  <line x1="300" y1="370" x2="300" y2="407" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="310" y="393" class="l">repaired, true plan + report</text>
+  <line x1="300" y1="490" x2="300" y2="527" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="310" y="513" class="l">narrated plan</text>
+  <line x1="300" y1="610" x2="300" y2="647" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="310" y="633" class="l">final verify_plan: nothing is rendered unless the whole plan is true</text>
+
+  <!-- LLM arrows (dashed, orange) -->
+  <line x1="620" y1="210" x2="543" y2="210" stroke="#c77700" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#o)"/>
+  <text x="548" y="204" class="l" fill="#c77700">draft JSON</text>
+  <path d="M650,250 V450 H543" fill="none" stroke="#c77700" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#o)"/>
+  <text x="548" y="444" class="l">opt-in</text>
+  <path d="M650,450 V570 H543" fill="none" stroke="#c77700" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#o)"/>
+  <text x="548" y="564" class="l">stem only, opt-in</text>
+  <text x="660" y="520" class="l">DSX_LLM_NARRATION=1</text>
+  <path d="M900,230 H930 V330 H957" fill="none" stroke="#c77700" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#o)"/>
+  <text x="936" y="262" class="l">JSON</text>
+  <text x="936" y="276" class="l">fallback</text>
+
+  <!-- truth arrows (green) -->
+  <line x1="700" y1="330" x2="543" y2="330" stroke="#2f9e57" stroke-width="2" marker-end="url(#g)"/>
+  <text x="560" y="324" class="l">truth</text>
+  <path d="M800,370 V590 H543" fill="none" stroke="#2f9e57" stroke-width="2" marker-end="url(#g)"/>
+  <text x="680" y="604" class="l">answers recomputed</text>
+
+  <!-- Revision column -->
+  <rect x="960" y="170" width="210" height="80" rx="10" fill="#fdecef" stroke="#d6336c" stroke-width="1.5"/>
+  <text x="1065" y="194" text-anchor="middle" class="t">Revision input</text>
+  <text x="1065" y="214" text-anchor="middle" class="s">typed text, or mic audio</text>
+  <text x="1065" y="232" text-anchor="middle" class="s">→ faster-whisper base.en</text>
+  <text x="1065" y="246" text-anchor="middle" class="s">(stt.py, CPU int8)</text>
+  <rect x="1108" y="148" width="54" height="18" rx="9" fill="#16a34a"/><text x="1135" y="161" text-anchor="middle" class="badge">LOCAL</text>
+
+  <rect x="960" y="290" width="210" height="80" rx="10" fill="#fdecef" stroke="#d6336c" stroke-width="1.5"/>
+  <text x="1065" y="314" text-anchor="middle" class="t">Revision parser</text>
+  <text x="1065" y="334" text-anchor="middle" class="s">revision.py: regex first,</text>
+  <text x="1065" y="350" text-anchor="middle" class="s">LLM fallback; Edit model;</text>
+  <text x="1065" y="366" text-anchor="middle" class="s">step must exist</text>
+  <rect x="1108" y="268" width="54" height="18" rx="9" fill="#16a34a"/><text x="1135" y="281" text-anchor="middle" class="badge">LOCAL</text>
+
+  <rect x="960" y="410" width="210" height="96" rx="10" fill="#fdecef" stroke="#d6336c" stroke-width="1.5"/>
+  <text x="1065" y="434" text-anchor="middle" class="t">New plan version</text>
+  <text x="1065" y="454" text-anchor="middle" class="s">deep copy, version + 1, history</text>
+  <text x="1065" y="470" text-anchor="middle" class="s">pace x1.4 / ÷1.4, re-explain,</text>
+  <text x="1065" y="486" text-anchor="middle" class="s">or new level (re-narrated)</text>
+  <text x="1065" y="502" text-anchor="middle" class="s">→ list of changed scene ids</text>
+  <rect x="1108" y="388" width="54" height="18" rx="9" fill="#16a34a"/><text x="1135" y="401" text-anchor="middle" class="badge">LOCAL</text>
+
+  <path d="M820,90 H1065 V167" fill="none" stroke="#d6336c" stroke-width="1.8" marker-end="url(#r)"/>
+  <text x="900" y="84" class="l">"slow down step 2"</text>
+  <line x1="1065" y1="250" x2="1065" y2="287" stroke="#d6336c" stroke-width="1.8" marker-end="url(#r)"/>
+  <text x="1072" y="273" class="l">text</text>
+  <line x1="1065" y1="370" x2="1065" y2="407" stroke="#d6336c" stroke-width="1.8" marker-end="url(#r)"/>
+  <text x="1072" y="393" class="l">edits</text>
+  <line x1="1065" y1="506" x2="1065" y2="647" stroke="#d6336c" stroke-width="1.8" marker-end="url(#r)"/>
+  <text x="940" y="580" class="l" fill="#d6336c">only changed scenes</text>
+  <text x="940" y="594" class="l" fill="#d6336c">get new cache keys</text>
+
+  <!-- Pipeline group -->
+  <rect x="40" y="650" width="1150" height="150" rx="12" fill="#faf7ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="60" y="674" class="t" fill="#5b21b6">Per-scene pipeline (pipeline.build_video + renderer.py) for: intro, step-1..N, summary, quiz-1..3</text>
+
+  <rect x="60" y="690" width="190" height="90" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="155" y="716" text-anchor="middle" class="t">Piper TTS</text>
+  <text x="155" y="736" text-anchor="middle" class="s">en_US-lessac-medium</text>
+  <text x="155" y="752" text-anchor="middle" class="s">wav + duration d;</text>
+  <text x="155" y="768" text-anchor="middle" class="s">pace → length_scale</text>
+
+  <rect x="290" y="690" width="190" height="90" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="385" y="716" text-anchor="middle" class="t">Manim render</text>
+  <text x="385" y="736" text-anchor="middle" class="s">renderer.py, 720p30</text>
+  <text x="385" y="752" text-anchor="middle" class="s">drawn from plan data only,</text>
+  <text x="385" y="768" text-anchor="middle" class="s">silent clip of d + hold</text>
+
+  <rect x="520" y="690" width="190" height="90" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="615" y="716" text-anchor="middle" class="t">ffmpeg mux</text>
+  <text x="615" y="736" text-anchor="middle" class="s">video + AAC audio</text>
+  <text x="615" y="752" text-anchor="middle" class="s">(imageio-ffmpeg binary,</text>
+  <text x="615" y="768" text-anchor="middle" class="s">no system install)</text>
+
+  <rect x="750" y="690" width="190" height="90" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="845" y="716" text-anchor="middle" class="t">Content-hash cache</text>
+  <text x="845" y="736" text-anchor="middle" class="s">sha1(text, pace, step data)</text>
+  <text x="845" y="752" text-anchor="middle" class="s">same key → reuse clip,</text>
+  <text x="845" y="768" text-anchor="middle" class="s">no TTS, no render</text>
+
+  <rect x="980" y="690" width="190" height="90" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="1075" y="716" text-anchor="middle" class="t">Concat MP4</text>
+  <text x="1075" y="736" text-anchor="middle" class="s">ffmpeg concat, copy</text>
+  <text x="1075" y="752" text-anchor="middle" class="s">lesson_vN.mp4 (≥ 30 s)</text>
+  <text x="1075" y="768" text-anchor="middle" class="s">+ plan_vN.json</text>
+
+  <line x1="250" y1="735" x2="287" y2="735" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="480" y1="735" x2="517" y2="735" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="710" y1="735" x2="747" y2="735" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="940" y1="735" x2="977" y2="735" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+
+  <!-- output back to UI -->
+  <path d="M1075,780 V830 H600" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+  <rect x="160" y="812" width="440" height="40" rx="10" fill="#f1f3f5" stroke="#555" stroke-width="1.5"/>
+  <text x="380" y="837" text-anchor="middle" class="s">back to the Gradio UI: video, report, interactive quiz, history</text>
+
+  <!-- legend -->
+  <rect x="40" y="874" width="1150" height="70" rx="10" fill="#fbfbfb" stroke="#ccc"/>
+  <rect x="58" y="890" width="54" height="18" rx="9" fill="#16a34a"/><text x="85" y="903" text-anchor="middle" class="badge">LOCAL</text>
+  <text x="122" y="904" class="s">Every component runs on the laptop (i5-13420H, 8 GB RAM, RTX 3050). No cloud APIs. Network is used only once, to download the models.</text>
+  <line x1="58" y1="928" x2="100" y2="928" stroke="#c77700" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="108" y="932" class="s">LLM call with deterministic fallback</text>
+  <line x1="370" y1="928" x2="412" y2="928" stroke="#2f9e57" stroke-width="2"/>
+  <text x="420" y="932" class="s">simulator truth</text>
+  <line x1="560" y1="928" x2="602" y2="928" stroke="#d6336c" stroke-width="1.8"/>
+  <text x="610" y="932" class="s">revision path</text>
+  <line x1="740" y1="928" x2="782" y2="928" stroke="#333" stroke-width="1.8"/>
+  <text x="790" y="932" class="s">main lesson path</text>
+</svg>
