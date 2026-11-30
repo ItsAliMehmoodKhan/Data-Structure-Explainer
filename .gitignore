@@ -6,3 +6,4 @@ output/
 media/
 models/*.onnx
 models/*.onnx.json
+*.zip
