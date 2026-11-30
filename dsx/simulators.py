@@ -24,6 +24,8 @@ def initial_state(structure: str, initial: dict) -> dict:
             tree = _bst_insert(tree, v)
         return {"tree": tree}
     if structure == "bfs":
+        if initial.get("start") is None:
+            raise OpError("BFS needs a start node")
         return {"current": None, "queue": [initial["start"]], "visited": []}
     raise OpError(f"unknown structure {structure!r}")
 
@@ -115,6 +117,7 @@ def bfs_order(initial: dict) -> list:
 def _bst_insert(tree, v):
     if tree is None:
         return {"value": v, "left": None, "right": None}
+    _check_comparable(v, tree["value"])
     if v < tree["value"]:
         tree["left"] = _bst_insert(tree["left"], v)
     elif v > tree["value"]:
@@ -122,10 +125,18 @@ def _bst_insert(tree, v):
     return tree                                                  # duplicates ignored
 
 
+def _check_comparable(a, b):
+    """A BST needs one ordered type (numbers or strings); mixing them is an illegal op, not a crash."""
+    num = (int, float)
+    if not ((isinstance(a, num) and isinstance(b, num)) or (isinstance(a, str) and isinstance(b, str))):
+        raise OpError(f"cannot compare {a!r} with {b!r} in a BST")
+
+
 def bst_path(tree, v) -> list:
     """Values compared while searching for v (ends at v if found)."""
     path = []
     while tree is not None:
+        _check_comparable(v, tree["value"])
         path.append(tree["value"])
         if v == tree["value"]:
             break

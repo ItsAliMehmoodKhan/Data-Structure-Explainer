@@ -1,8 +1,8 @@
-manim
-piper-tts
-faster-whisper
-gradio
-pydantic
-requests
-imageio-ffmpeg
-pytest
+manim==0.22.1
+piper-tts==1.8.0
+faster-whisper==1.2.1
+gradio==6.32.0
+pydantic==2.14.4
+requests==2.34.2
+imageio-ffmpeg==0.8.2
+pytest==9.2.0

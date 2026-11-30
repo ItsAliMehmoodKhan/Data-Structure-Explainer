@@ -1,7 +1,9 @@
 """Gradio web UI. Run: .venv/Scripts/python app.py  -> http://127.0.0.1:7860"""
+import os
 from pathlib import Path
 
-import gradio as gr
+os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")   # keep everything local
+import gradio as gr  # noqa: E402
 
 from dsx import llm, pipeline, revision, stt
 from dsx.schema import LessonPlan
