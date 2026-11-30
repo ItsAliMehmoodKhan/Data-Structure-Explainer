@@ -1,0 +1,8 @@
+manim
+piper-tts
+faster-whisper
+gradio
+pydantic
+requests
+imageio-ffmpeg
+pytest
